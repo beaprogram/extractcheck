@@ -12,7 +12,7 @@ Run from the repository root, then open [localhost:8054](http://localhost:8054).
 docker compose up --build
 ```
 
-Choose **Load scanned example**, then **Source** beside the total. The example deliberately prints an inconsistent total. Approval requires the reviewer to enter a reason and a total equal to quantity × unit rate. After approval, open the JSON export. The demo accepts English-language purchase-order PDFs of up to six pages and 8 MiB. Use test documents for this local, single-workspace app.
+Choose **Open sample scan**, then **Source** beside the total. The example deliberately prints an inconsistent total. Approval requires the reviewer to enter a reason and a total equal to quantity × unit rate. After approval, open the JSON export. The demo accepts English-language purchase-order PDFs of up to six pages and 8 MiB. Use test documents for this local, single-workspace app.
 
 ## Accuracy on the synthetic study
 

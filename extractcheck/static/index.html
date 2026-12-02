@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExtractCheck | Document review</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#162933;background:#f4f6f4;--ink:#173a43;--accent:#127368;--line:#d4dedb}
+    *{box-sizing:border-box}body{margin:0}header{background:#133842;color:white;padding:1.45rem max(1.2rem,calc((100% - 74rem)/2));border-bottom:5px solid #67c6a8}h1{margin:0;font-size:1.9rem;letter-spacing:-.03em}h2{font-size:1.28rem;margin:.2rem 0 .8rem}header p{margin:.25rem 0 0;color:#d7e9e8}main{max-width:77rem;margin:auto;padding:1.3rem}
+    .panel{background:#fff;border:1px solid var(--line);padding:1rem;border-radius:8px;margin-bottom:1rem}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}.columns{display:grid;grid-template-columns:minmax(0, 1.07fr) minmax(0,1fr);gap:1rem}button,input,select,textarea{font:inherit}button{padding:.55rem .85rem;background:var(--accent);border:1px solid var(--accent);color:white;font-weight:650;border-radius:5px;cursor:pointer}button.secondary{background:white;color:var(--ink);border-color:#99b4ac}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #265caa;outline-offset:2px}.error{color:#8b2819}.callout{background:#fff0e7;border-left:4px solid #aa562b;padding:.6rem 1.6rem}.preview{position:relative;background:#f5f8f7;border:1px solid var(--line)}img{width:100%;height:auto;display:block}.mark{position:absolute;border:2px solid #b95b03;background:#ffa93846;pointer-events:none}.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.6rem;margin:.7rem 0}.field label,label[for=reason]{display:grid;gap:.25rem;font-weight:650}.field input,textarea,select{width:100%;padding:.45rem;background:white;color:var(--ink);border:1px solid #a1b4b3;border-radius:4px}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:.7rem 0}.muted{color:#436267}.preview-wrap{max-width:690px;margin:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}a{color:var(--accent)}@media(max-width:740px){.columns{grid-template-columns:1fr}}
+  [hidden]{display:none!important}</style>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><h1>ExtractCheck</h1><p>Purchase order extraction and review</p></header>
+<main>
+  <section class="panel toolbar" aria-label="Documents">
+    <form id="upload" class="toolbar"><label for="pdf">PDF file</label><input type="file" id="pdf" accept="application/pdf" required><button>Upload</button></form>
+    <button class="secondary" id="example">Open sample scan</button>
+    <label>Review <select id="saved"><option value="">Select a review</option></select></label>
+  </section>
+  <p id="message" role="status"></p>
+  <section class="columns" id="review" hidden>
+    <div class="panel"><h2>Source document</h2><div class="preview-wrap"><div class="preview"><img id="preview" alt="Purchase order page"><span id="mark" class="mark" hidden></span></div><p id="evidence" class="muted" aria-live="polite"></p></div></div>
+    <div class="panel"><h2 id="state">Review fields</h2><ul class="callout" id="issues" hidden></ul>
+      <form id="decision"><div id="fields"></div><label for="reason">Decision note<textarea id="reason" rows="3" maxlength="400"></textarea></label>
+        <div class="actions"><button id="approve" type="button">Approve</button><button class="secondary" id="reject" type="button">Reject</button><a id="export" hidden>Open approved JSON</a></div>
+      </form>
+      <section id="audit" hidden><h2>Audit history</h2><pre></pre></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

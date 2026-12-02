@@ -1,0 +1,149 @@
+{
+  "fixture_generator": "32 synthetic documents with seeds 7750\u20137781 and distinct document values",
+  "ocr": "tesseract 5.5.0",
+  "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.41",
+  "mean_ocr_ms": 277.6,
+  "results": {
+    "baseline": {
+      "all": {
+        "documents": 32,
+        "exact_fields": 48,
+        "expected_fields": 192,
+        "review_documents": 26,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 5,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 16,
+        "exact_fields": 24,
+        "expected_fields": 96,
+        "review_documents": 13,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "known_labels": {
+        "documents": 24,
+        "exact_fields": 48,
+        "expected_fields": 144,
+        "review_documents": 18,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 8,
+        "exact_fields": 0,
+        "expected_fields": 48,
+        "review_documents": 8,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "scanned": {
+        "documents": 16,
+        "exact_fields": 24,
+        "expected_fields": 96,
+        "review_documents": 13,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      }
+    },
+    "dictionary": {
+      "all": {
+        "documents": 32,
+        "exact_fields": 144,
+        "expected_fields": 192,
+        "review_documents": 12,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 5,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 16,
+        "exact_fields": 72,
+        "expected_fields": 96,
+        "review_documents": 5,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "known_labels": {
+        "documents": 24,
+        "exact_fields": 144,
+        "expected_fields": 144,
+        "review_documents": 4,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 8,
+        "exact_fields": 0,
+        "expected_fields": 48,
+        "review_documents": 8,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "scanned": {
+        "documents": 16,
+        "exact_fields": 72,
+        "expected_fields": 96,
+        "review_documents": 7,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      }
+    },
+    "model": {
+      "all": {
+        "documents": 32,
+        "exact_fields": 192,
+        "expected_fields": 192,
+        "review_documents": 5,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 5,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 16,
+        "exact_fields": 96,
+        "expected_fields": 96,
+        "review_documents": 1,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "known_labels": {
+        "documents": 24,
+        "exact_fields": 144,
+        "expected_fields": 144,
+        "review_documents": 4,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 1,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "scanned": {
+        "documents": 16,
+        "exact_fields": 96,
+        "expected_fields": 96,
+        "review_documents": 4,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 4,
+        "inconsistent_cleared": 0
+      }
+    }
+  }
+}

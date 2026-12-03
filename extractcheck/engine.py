@@ -12,7 +12,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
-from .fixtures import FIELDS, LABELS, PDFIUM_LOCK
+from .fixtures import FIELDS, INVOICE_FIELDS, LABELS, LINE_FIELDS, PDFIUM_LOCK
 
 
 @dataclass(frozen=True)
@@ -85,11 +85,12 @@ def read_tsv(png, number):
 
 def value_of(field, raw):
     raw = raw.strip().replace("—", "-")
-    if field == "quantity":
+    key = field.removesuffix("_2")
+    if key == "quantity":
         if not re.fullmatch(r"[0-9]+", raw) or not 1 <= int(raw) <= 1_000_000:
             raise ValueError("Quantity must be a positive whole number")
         return int(raw)
-    if field in {"rate", "total"}:
+    if key in {"rate", "line_total", "freight", "total"}:
         if not re.fullmatch(r"\$?\s*[0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?", raw):
             raise ValueError("Expected a non-negative amount with at most two decimals")
         try:
@@ -106,43 +107,75 @@ def value_of(field, raw):
 
 def extract(lines, method="model"):
     candidates = []
+    invoice = any("shipping invoice" in line.value.casefold() for line in lines)
     for line in lines:
-        if ":" in line.value:
-            label, raw = line.value.split(":", 1)
-            if label.strip() and raw.strip():
-                candidates.append((label.strip(), raw.strip(), line))
+        if ":" not in line.value:
+            continue
+        label, raw = (piece.strip() for piece in line.value.split(":", 1))
+        second = re.match(r"^line [2z]\s+(.+)$", label, flags=re.IGNORECASE)
+        if second:
+            invoice = True
+            label = second.group(1)
+        if label and raw:
+            candidates.append((label, raw, line, bool(second)))
+    required = INVOICE_FIELDS if invoice else FIELDS
     dictionary = {label.casefold(): field for field, labels in LABELS.items()
                   for label in (labels[:1] if method == "baseline" else labels)}
     chosen = {}
-    notices = []
+    flags = set()
     if method == "model" and candidates:
         estimator = model()
         scores = estimator.predict_proba([item[0] for item in candidates])
         guesses = [(str(estimator.classes_[values.argmax()]), float(values.max())) for values in scores]
     else:
         guesses = [(dictionary.get(item[0].casefold(), "ignore"), 1.0) for item in candidates]
-    for (_, raw, line), (field, score) in zip(candidates, guesses, strict=True):
-        if field == "ignore" or score < .46:
+    for (label, raw, line, second), (family, score) in zip(candidates, guesses, strict=True):
+        field = family + "_2" if second else family
+        if family == "ignore" or field not in required or (second and family not in LINE_FIELDS):
+            continue
+        if score < .46:
+            flags.add(("uncertain", field, f"{field}: label could not be assigned confidently"))
             continue
         try:
             value = value_of(field, raw)
         except ValueError as error:
-            notices.append(f"{field}: {error}")
-            continue
-        proposed = {"value": value, "page": line.page, "source": line.value,
-                    "box": line.box, "label_score": round(score, 3)}
+            flags.add(("uncertain", field, f"{field}: {error}"))
+            # Preserve the OCR line and bounding box even when its value is unusable.
+            value = None
+        proposed = {"value": value, "page": line.page, "source": line.value, "box": line.box,
+                    "label_score": round(score, 3)}
         if field in chosen and chosen[field]["value"] != value:
-            notices.append(f"{field}: conflicting source values")
-        if field not in chosen or score > chosen[field]["label_score"]:
+            flags.add(("uncertain", field, f"{field}: conflicting source values"))
+        existing = chosen.get(field)
+        rank = (value is not None, score)
+        if existing is None or rank > (existing["value"] is not None, existing["label_score"]):
             chosen[field] = proposed
-    return {"fields": chosen, "issues": list(dict.fromkeys(notices + validate({k:v["value"] for k,v in chosen.items()})))}
+    for field, candidate in chosen.items():
+        if candidate["label_score"] < .72 and candidate["value"] is not None:
+            flags.add(("uncertain", field, f"{field}: verify the proposed label and value"))
+    values = {key: item["value"] for key, item in chosen.items() if item["value"] is not None}
+    flags.update(validation_flags(values, required))
+    findings = [{"kind": kind, "field": field, "message": message} for kind, field, message in sorted(flags)]
+    return {"document_type": "Shipping invoice" if invoice else "Purchase order", "required_fields": list(required),
+            "fields": chosen, "findings": findings, "issues": [finding["message"] for finding in findings]}
 
 
-def validate(values):
-    issues = []
-    for field in FIELDS:
-        if field not in values:
-            issues.append(f"{field}: field is missing")
-    if not issues and Decimal(values["total"]) != Decimal(values["rate"]) * values["quantity"]:
-        issues.append("total: printed amount differs from quantity × unit rate")
-    return issues
+def validation_flags(values, required):
+    flags = [("missing", field, f"{field}: field is missing") for field in required if field not in values]
+    if "line_total" not in required:
+        if {"total", "rate", "quantity"} <= values.keys() and Decimal(values["total"]) != Decimal(values["rate"]) * values["quantity"]:
+            flags.append(("validation", "total", "total: printed amount differs from quantity × unit rate"))
+        return flags
+    for line, suffix in enumerate(("", "_2"), start=1):
+        total, rate, quantity = (name + suffix for name in ("line_total", "rate", "quantity"))
+        if {total, rate, quantity} <= values.keys() and Decimal(values[total]) != Decimal(values[rate]) * values[quantity]:
+            flags.append(("validation", total, f"Line {line} amount differs from quantity × unit rate"))
+    if {"total", "line_total", "line_total_2", "freight"} <= values.keys():
+        expected = sum(Decimal(values[key]) for key in ("line_total", "line_total_2", "freight"))
+        if Decimal(values["total"]) != expected:
+            flags.append(("validation", "total", "Document total differs from line amounts plus freight"))
+    return flags
+
+
+def validate(values, required=FIELDS):
+    return [message for _, _, message in validation_flags(values, required)]

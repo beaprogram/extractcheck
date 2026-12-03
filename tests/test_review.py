@@ -1,3 +1,4 @@
+from decimal import Decimal
 import json
 import os
 import socket
@@ -9,7 +10,7 @@ import unittest
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from extractcheck.fixtures import make_fixture
+from extractcheck.fixtures import make_fixture, make_invoice
 
 
 class ReviewWorkflow(unittest.TestCase):
@@ -81,6 +82,40 @@ class ReviewWorkflow(unittest.TestCase):
         self.assertEqual(updated["audit"][0]["changes"]["total"]["to"], decision["fields"]["total"])
         self.assertEqual(self.request(path + "/decision", decision)[0], 409)
         self.assertEqual(self.request(path + "/export")[1]["fields"], updated["corrected"])
+
+    def test_shipping_invoice_flags_independent_failures_and_exports_corrected_values(self):
+        for fault, tag in (("line", "Line 1 amount"), ("document", "Document total")):
+            with self.subTest(fault=fault):
+                fixture = make_invoice(20261, 0, scanned=True, fault=fault)
+                status, review = self.request("/api/reviews", fixture.pdf)
+                self.assertEqual(status, 200)
+                self.assertEqual(review["draft"]["document_type"], "Shipping invoice")
+                self.assertEqual(set(review["draft"]["required_fields"]), set(fixture.expected))
+                validation = [flag["message"] for flag in review["draft"]["findings"]
+                              if flag["kind"] == "validation"]
+                self.assertEqual(len(validation), 1)
+                self.assertTrue(validation[0].startswith(tag), validation)
+                self.assertEqual(self.request(f'/api/reviews/{review["id"]}/page/1')[0], 200)
+
+        status, review = self.request("/api/example", b"")
+        self.assertEqual(status, 200)
+        draft = review["draft"]
+        self.assertIsNone(draft["fields"]["quantity"]["value"])
+        self.assertIn("?", draft["fields"]["quantity"]["source"])
+        self.assertTrue(any(flag["kind"] == "uncertain" and flag["field"] == "quantity"
+                            for flag in draft["findings"]))
+        fixed = {key: str(value) for key, value in
+                 make_invoice(7710, 3, scanned=True, fault="both", ambiguous=True).expected.items()}
+        path = f'/api/reviews/{review["id"]}'
+        data = {"version": 1, "decision": "approved", "fields": fixed, "reason": "Checked quantities and freight"}
+        self.assertEqual(self.request(path + "/decision", data)[0], 422)
+        fixed["line_total"] = f'{Decimal(fixed["rate"]) * int(fixed["quantity"]):.2f}'
+        fixed["total"] = f'{sum(Decimal(fixed[key]) for key in ("line_total", "line_total_2", "freight")):.2f}'
+        self.assertEqual(self.request(path + "/decision", data)[0], 200)
+        status, exported = self.request(path + "/export")
+        self.assertEqual(status, 200)
+        self.assertEqual(exported["fields"]["total"], fixed["total"])
+        self.assertEqual(exported["audit"][0]["changes"]["quantity"], {"from": None, "to": 20})
 
     def test_rejects_non_pdf(self):
         self.assertEqual(self.request("/api/reviews", b"invalid")[0], 422)

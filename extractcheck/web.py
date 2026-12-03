@@ -16,7 +16,7 @@ import pypdfium2 as pdfium
 from starlette.concurrency import run_in_threadpool
 
 from .engine import extract, ocr, validate, value_of
-from .fixtures import FIELDS, PDFIUM_LOCK, make_fixture
+from .fixtures import FIELDS, PDFIUM_LOCK, make_invoice
 
 LIMIT = 8 * 1024 * 1024
 app = FastAPI(title="ExtractCheck")
@@ -91,7 +91,7 @@ async def upload(request: Request):
 
 @app.post("/api/example")
 def sample():
-    return create(make_fixture(7710, 3, scanned=True, inconsistent=True).pdf)
+    return create(make_invoice(7710, 3, scanned=True, fault="both", ambiguous=True).pdf)
 
 
 @app.get("/api/reviews/{key}")
@@ -118,7 +118,7 @@ def preview(key: str, number: int):
 class Decision(BaseModel):
     version: int = Field(ge=1)
     decision: Literal["approved", "rejected"]
-    fields: dict[str, str] = Field(max_length=6)
+    fields: dict[str, str] = Field(max_length=16)
     reason: str = Field(min_length=4, max_length=400)
 
 
@@ -133,12 +133,13 @@ def decide(key: str, choice: Decision):
         if data["state"] != "pending" or data["version"] != choice.version:
             raise HTTPException(409, "Review has already changed")
         revised = {}
+        required = data["draft"].get("required_fields", FIELDS)
         if choice.decision == "approved":
             try:
-                revised = {field: value_of(field, choice.fields[field]) for field in FIELDS}
+                revised = {field: value_of(field, choice.fields[field]) for field in required}
             except (ValueError, KeyError) as error:
                 raise HTTPException(422, f"Supply complete valid fields. {error}") from error
-            issues = validate(revised)
+            issues = validate(revised, required)
             if issues:
                 raise HTTPException(422, issues)
         differences = {field: {"from": data["draft"]["fields"].get(field, {}).get("value"), "to": value}

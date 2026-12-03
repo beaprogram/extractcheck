@@ -1,5 +1,8 @@
 const $ = id => document.getElementById(id);
 const labels={order_id:"Order ID",vendor:"Vendor",item:"Item",quantity:"Quantity",rate:"Unit rate",total:"Total amount"};
+const invoiceLabels={...labels,item:"Line 1 item",quantity:"Line 1 quantity",rate:"Line 1 unit rate",line_total:"Line 1 amount",
+  item_2:"Line 2 item",quantity_2:"Line 2 quantity",rate_2:"Line 2 unit rate",line_total_2:"Line 2 amount",
+  freight:"Freight",total:"Document total"};
 let record;
 
 function message(text,error=false){$("message").textContent=text;$("message").className=error?"error":"";}
@@ -28,10 +31,23 @@ function draw(data){
   record=data;
   $("review").hidden=false;
   $("state").textContent=data.state==="pending"?"Review extracted fields":data.state==="approved"?"Approved fields":"Rejected review";
-  $("issues").replaceChildren(...data.draft.issues.map(s=>{const li=document.createElement("li");li.textContent=s;return li}));
+  const findings=data.draft.findings??data.draft.issues.map(message=>({message}));
+  $("issues").replaceChildren(...findings.map(item=>{
+    const li=document.createElement("li");
+    const prefix={missing:"Missing",uncertain:"Confirm",validation:"Check"}[item.kind];
+    li.textContent=prefix?prefix+" · "+item.message:item.message;
+    if(item.field&&data.draft.fields[item.field]){
+      const link=document.createElement("button");
+      link.type="button";link.className="secondary";
+      link.textContent="Show evidence";link.addEventListener("click",()=>source(item.field));li.append(" ",link);
+    }
+    return li;
+  }));
   $("issues").hidden=!data.draft.issues.length || data.state!=="pending";
   const form=$("fields");form.replaceChildren();
-  for(const [field,title] of Object.entries(labels)){
+  const titles=data.draft.document_type==="Shipping invoice"?invoiceLabels:labels;
+  for(const field of data.draft.required_fields??Object.keys(labels)){
+    const title=titles[field];
     const row=document.createElement("div");row.className="field";
     const label=document.createElement("label");label.textContent=title;
     const input=document.createElement("input");input.name=field;input.value=data.corrected?.[field]??data.draft.fields[field]?.value??"";input.readOnly=data.state!=="pending";label.append(input);

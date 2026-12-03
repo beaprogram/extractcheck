@@ -1,38 +1,47 @@
 {
-  "fixture_generator": "32 synthetic documents with seeds 7750\u20137781 and distinct document values",
+  "fixture_generator": "48 synthetic documents (32 purchase orders and 16 shipping invoices), seeds 7750\u20137797",
   "ocr": "tesseract 5.5.0",
   "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.41",
-  "mean_ocr_ms": 277.6,
+  "mean_ocr_ms": 268.3,
   "results": {
     "baseline": {
       "all": {
-        "documents": 32,
+        "documents": 48,
+        "exact_fields": 96,
+        "expected_fields": 384,
+        "review_documents": 40,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 11,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 24,
         "exact_fields": 48,
         "expected_fields": 192,
-        "review_documents": 26,
+        "review_documents": 21,
         "wrong_fields_cleared": 0,
         "inconsistent_documents": 5,
         "inconsistent_cleared": 0
       },
-      "digital": {
+      "PO-1": {
         "documents": 16,
-        "exact_fields": 24,
+        "exact_fields": 48,
         "expected_fields": 96,
-        "review_documents": 13,
+        "review_documents": 10,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 1,
+        "inconsistent_documents": 3,
         "inconsistent_cleared": 0
       },
       "known_labels": {
-        "documents": 24,
-        "exact_fields": 48,
-        "expected_fields": 144,
-        "review_documents": 18,
+        "documents": 36,
+        "exact_fields": 96,
+        "expected_fields": 288,
+        "review_documents": 28,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
+        "inconsistent_documents": 10,
         "inconsistent_cleared": 0
       },
-      "unseen_labels": {
+      "PO-2": {
         "documents": 8,
         "exact_fields": 0,
         "expected_fields": 48,
@@ -41,92 +50,99 @@
         "inconsistent_documents": 1,
         "inconsistent_cleared": 0
       },
-      "scanned": {
-        "documents": 16,
-        "exact_fields": 24,
-        "expected_fields": 96,
-        "review_documents": 13,
+      "PO-3": {
+        "documents": 8,
+        "exact_fields": 0,
+        "expected_fields": 48,
+        "review_documents": 8,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 12,
+        "exact_fields": 0,
+        "expected_fields": 96,
+        "review_documents": 12,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "scanned": {
+        "documents": 24,
+        "exact_fields": 48,
+        "expected_fields": 192,
+        "review_documents": 19,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 6,
+        "inconsistent_cleared": 0
+      },
+      "SI-1": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 96,
+        "review_documents": 6,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-2": {
+        "documents": 4,
+        "exact_fields": 0,
+        "expected_fields": 48,
+        "review_documents": 4,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-3": {
+        "documents": 4,
+        "exact_fields": 0,
+        "expected_fields": 48,
+        "review_documents": 4,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
         "inconsistent_cleared": 0
       }
     },
     "dictionary": {
       "all": {
-        "documents": 32,
+        "documents": 48,
+        "exact_fields": 288,
+        "expected_fields": 384,
+        "review_documents": 22,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 11,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 24,
         "exact_fields": 144,
         "expected_fields": 192,
-        "review_documents": 12,
+        "review_documents": 11,
         "wrong_fields_cleared": 0,
         "inconsistent_documents": 5,
         "inconsistent_cleared": 0
       },
-      "digital": {
+      "PO-1": {
         "documents": 16,
-        "exact_fields": 72,
+        "exact_fields": 48,
         "expected_fields": 96,
-        "review_documents": 5,
+        "review_documents": 10,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 1,
+        "inconsistent_documents": 3,
         "inconsistent_cleared": 0
       },
       "known_labels": {
-        "documents": 24,
-        "exact_fields": 144,
-        "expected_fields": 144,
-        "review_documents": 4,
+        "documents": 36,
+        "exact_fields": 288,
+        "expected_fields": 288,
+        "review_documents": 10,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
+        "inconsistent_documents": 10,
         "inconsistent_cleared": 0
       },
-      "unseen_labels": {
-        "documents": 8,
-        "exact_fields": 0,
-        "expected_fields": 48,
-        "review_documents": 8,
-        "wrong_fields_cleared": 0,
-        "inconsistent_documents": 1,
-        "inconsistent_cleared": 0
-      },
-      "scanned": {
-        "documents": 16,
-        "exact_fields": 72,
-        "expected_fields": 96,
-        "review_documents": 7,
-        "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
-        "inconsistent_cleared": 0
-      }
-    },
-    "model": {
-      "all": {
-        "documents": 32,
-        "exact_fields": 192,
-        "expected_fields": 192,
-        "review_documents": 5,
-        "wrong_fields_cleared": 0,
-        "inconsistent_documents": 5,
-        "inconsistent_cleared": 0
-      },
-      "digital": {
-        "documents": 16,
-        "exact_fields": 96,
-        "expected_fields": 96,
-        "review_documents": 1,
-        "wrong_fields_cleared": 0,
-        "inconsistent_documents": 1,
-        "inconsistent_cleared": 0
-      },
-      "known_labels": {
-        "documents": 24,
-        "exact_fields": 144,
-        "expected_fields": 144,
-        "review_documents": 4,
-        "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
-        "inconsistent_cleared": 0
-      },
-      "unseen_labels": {
+      "PO-2": {
         "documents": 8,
         "exact_fields": 48,
         "expected_fields": 48,
@@ -135,13 +151,159 @@
         "inconsistent_documents": 1,
         "inconsistent_cleared": 0
       },
+      "PO-3": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 1,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 12,
+        "exact_fields": 0,
+        "expected_fields": 96,
+        "review_documents": 12,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
       "scanned": {
+        "documents": 24,
+        "exact_fields": 144,
+        "expected_fields": 192,
+        "review_documents": 11,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 6,
+        "inconsistent_cleared": 0
+      },
+      "SI-1": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 96,
+        "review_documents": 6,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-2": {
+        "documents": 4,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 2,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-3": {
+        "documents": 4,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 2,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      }
+    },
+    "model": {
+      "all": {
+        "documents": 48,
+        "exact_fields": 382,
+        "expected_fields": 384,
+        "review_documents": 13,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 11,
+        "inconsistent_cleared": 0
+      },
+      "digital": {
+        "documents": 24,
+        "exact_fields": 191,
+        "expected_fields": 192,
+        "review_documents": 6,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 5,
+        "inconsistent_cleared": 0
+      },
+      "PO-1": {
         "documents": 16,
         "exact_fields": 96,
         "expected_fields": 96,
+        "review_documents": 3,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 3,
+        "inconsistent_cleared": 0
+      },
+      "known_labels": {
+        "documents": 36,
+        "exact_fields": 288,
+        "expected_fields": 288,
+        "review_documents": 10,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 10,
+        "inconsistent_cleared": 0
+      },
+      "PO-2": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 1,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "PO-3": {
+        "documents": 8,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 1,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "unseen_labels": {
+        "documents": 12,
+        "exact_fields": 94,
+        "expected_fields": 96,
+        "review_documents": 3,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 1,
+        "inconsistent_cleared": 0
+      },
+      "scanned": {
+        "documents": 24,
+        "exact_fields": 191,
+        "expected_fields": 192,
+        "review_documents": 7,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 6,
+        "inconsistent_cleared": 0
+      },
+      "SI-1": {
+        "documents": 8,
+        "exact_fields": 94,
+        "expected_fields": 96,
         "review_documents": 4,
         "wrong_fields_cleared": 0,
-        "inconsistent_documents": 4,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-2": {
+        "documents": 4,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 2,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
+        "inconsistent_cleared": 0
+      },
+      "SI-3": {
+        "documents": 4,
+        "exact_fields": 48,
+        "expected_fields": 48,
+        "review_documents": 2,
+        "wrong_fields_cleared": 0,
+        "inconsistent_documents": 2,
         "inconsistent_cleared": 0
       }
     }
